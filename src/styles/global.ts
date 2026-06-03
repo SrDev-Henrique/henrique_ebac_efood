@@ -7,6 +7,7 @@ export const GlobalStyle = createGlobalStyle`
   *::before,
   *::after {
     box-sizing: border-box;
+    font-family: "Inter Variable", "Inter", sans-serif;
   }
 
   html {
@@ -17,7 +18,6 @@ export const GlobalStyle = createGlobalStyle`
     margin: 0;
     background: #fff8f2;
     color: #3d2929;
-    font-family: Arial, Helvetica, sans-serif;
   }
 
   button,

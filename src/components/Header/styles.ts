@@ -3,7 +3,7 @@ import { Container } from "@/components/Container";
 
 export const HeaderContainer = styled.header`
   width: 100%;
-  background: #ffffff;
+  background: #fff9ef;
 `;
 
 export const HeaderContent = styled(Container)`

@@ -1,0 +1,84 @@
+import styled from "styled-components";
+import { CardContent } from "@/components/Card";
+import { Container } from "@/components/Container";
+
+export const HeroSection = styled.section`
+  width: 100%;
+  padding: 50px 1rem;
+  background: linear-gradient(135deg, #fff9ef 0%, #f7ead9 100%);
+`;
+
+export const HeroContainer = styled(Container)`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  align-items: center;
+  gap: clamp(48px, 8vw, 112px);
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const HeroContent = styled.div`
+  display: grid;
+  max-width: 560px;
+  gap: 28px;
+`;
+
+export const HeroText = styled.div`
+  display: grid;
+  gap: 20px;
+`;
+
+export const HeroTitle = styled.h1`
+  max-width: 520px;
+  margin: 0;
+  color: #211f1d;
+  font-weight: 800;
+  font-size: clamp(44px, 6vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+`;
+
+export const HeroDescription = styled.p`
+  max-width: 520px;
+  margin: 0;
+  color: #6d645e;
+  font-size: 16px;
+  line-height: 1.55;
+`;
+
+export const HeroActions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+`;
+
+export const HeroStats = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(28px, 5vw, 48px);
+`;
+
+export const HeroCardWrapper = styled.div`
+  width: 100%;
+  max-width: 400px;
+  justify-self: end;
+
+  @media (max-width: 900px) {
+    justify-self: start;
+  }
+`;
+
+export const HeroCardContent = styled(CardContent)`
+  justify-items: center;
+  text-align: center;
+`;
+
+export const HeroCardDescription = styled.p`
+  max-width: 300px;
+  margin: 0;
+  color: #6d645e;
+  font-size: 14px;
+  line-height: 1.5;
+`;
