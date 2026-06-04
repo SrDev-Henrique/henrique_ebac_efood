@@ -1,3 +1,4 @@
+import * as m from "motion/react-m";
 import styled, { css } from "styled-components";
 
 export type ButtonVariant = "primary" | "secondary" | "neutral";
@@ -40,7 +41,7 @@ const variants = {
   `,
 } satisfies Record<ButtonVariant, ReturnType<typeof css>>;
 
-export const StyledButton = styled.button<StyledButtonProps>`
+export const StyledButton = styled(m.button)<StyledButtonProps>`
   display: inline-flex;
   width: ${({ $fullWidth }) => ($fullWidth ? "100%" : "fit-content")};
   min-height: 40px;

@@ -1,3 +1,4 @@
+import * as m from "motion/react-m";
 import styled from "styled-components";
 import { CardContent } from "@/components/Card";
 import { Container } from "@/components/Container";
@@ -25,7 +26,7 @@ export const HeroContainer = styled(Container)`
   }
 `;
 
-export const HeroContent = styled.div`
+export const HeroContent = styled(m.div)`
   display: flex;
   flex-direction: column;
   max-width: 560px;
@@ -37,7 +38,7 @@ export const HeroContent = styled.div`
   }
 `;
 
-export const HeroText = styled.div`
+export const HeroText = styled(m.div)`
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -66,19 +67,19 @@ export const HeroDescription = styled.p`
   line-height: 1.55;
 `;
 
-export const HeroActions = styled.div`
+export const HeroActions = styled(m.div)`
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 `;
 
-export const HeroStats = styled.div`
+export const HeroStats = styled(m.div)`
   display: flex;
   flex-wrap: wrap;
   gap: clamp(28px, 5vw, 48px);
 `;
 
-export const HeroCardWrapper = styled.div`
+export const HeroCardWrapper = styled(m.div)`
   width: 100%;
   max-width: 400px;
   justify-self: end;
@@ -99,4 +100,12 @@ export const HeroCardDescription = styled.p`
   color: #6d645e;
   font-size: 14px;
   line-height: 1.5;
+`;
+
+export const HeroAnimatedItem = styled(m.div)`
+  width: fit-content;
+
+  @media (max-width: 900px) {
+    margin-inline: auto;
+  }
 `;

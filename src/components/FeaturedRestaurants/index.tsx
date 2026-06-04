@@ -3,11 +3,13 @@
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { Card, CardHeader } from "@/components/Card";
+import { fadeUp, staggerContainer, viewportOnce } from "@/styles/motion";
 import {
   FeaturedContainer,
   FeaturedSection,
   FeaturedTitle,
   MetaSeparator,
+  RestaurantCardMotion,
   RestaurantContent,
   RestaurantDescription,
   RestaurantFooter,
@@ -39,37 +41,51 @@ export function FeaturedRestaurants() {
   return (
     <FeaturedSection id="restaurants">
       <FeaturedContainer>
-        <FeaturedTitle>Restaurantes em destaque</FeaturedTitle>
+        <FeaturedTitle
+          initial="hidden"
+          variants={fadeUp}
+          viewport={viewportOnce}
+          whileInView="visible"
+        >
+          Restaurantes em destaque
+        </FeaturedTitle>
 
-        <RestaurantsGrid>
+        <RestaurantsGrid
+          initial="hidden"
+          variants={staggerContainer}
+          viewport={viewportOnce}
+          whileInView="visible"
+        >
           {restaurants.map((restaurant) => (
-            <Card gap={0} key={restaurant.name} padding={14}>
-              <CardHeader
-                imageAlt={`Pratos do restaurante ${restaurant.name}`}
-                imageSrc={restaurant.image}
-              />
+            <RestaurantCardMotion key={restaurant.name} variants={fadeUp}>
+              <Card gap={0} padding={14}>
+                <CardHeader
+                  imageAlt={`Pratos do restaurante ${restaurant.name}`}
+                  imageSrc={restaurant.image}
+                />
 
-              <RestaurantContent>
-                <RestaurantHeading>
-                  <RestaurantName>{restaurant.name}</RestaurantName>
-                  <Badge variant="highlight">4,9</Badge>
-                </RestaurantHeading>
-                <RestaurantDescription>
-                  {restaurant.category}
-                </RestaurantDescription>
-                <RestaurantMeta>
-                  <span>Entrega premium</span>
-                  <MetaSeparator aria-hidden="true">•</MetaSeparator>
-                  <span>25–35 min</span>
-                  <MetaSeparator aria-hidden="true">•</MetaSeparator>
-                  <span>R$ 8,90</span>
-                </RestaurantMeta>
-              </RestaurantContent>
+                <RestaurantContent>
+                  <RestaurantHeading>
+                    <RestaurantName>{restaurant.name}</RestaurantName>
+                    <Badge variant="highlight">4,9</Badge>
+                  </RestaurantHeading>
+                  <RestaurantDescription>
+                    {restaurant.category}
+                  </RestaurantDescription>
+                  <RestaurantMeta>
+                    <span>Entrega premium</span>
+                    <MetaSeparator aria-hidden="true">•</MetaSeparator>
+                    <span>25–35 min</span>
+                    <MetaSeparator aria-hidden="true">•</MetaSeparator>
+                    <span>R$ 8,90</span>
+                  </RestaurantMeta>
+                </RestaurantContent>
 
-              <RestaurantFooter>
-                <Button fullWidth>Saiba mais</Button>
-              </RestaurantFooter>
-            </Card>
+                <RestaurantFooter>
+                  <Button fullWidth>Saiba mais</Button>
+                </RestaurantFooter>
+              </Card>
+            </RestaurantCardMotion>
           ))}
         </RestaurantsGrid>
       </FeaturedContainer>

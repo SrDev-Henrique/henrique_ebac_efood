@@ -1,3 +1,4 @@
+import * as m from "motion/react-m";
 import styled from "styled-components";
 import {
   CardContent,
@@ -18,7 +19,7 @@ export const FeaturedContainer = styled(Container)`
   gap: 28px;
 `;
 
-export const FeaturedTitle = styled.h2`
+export const FeaturedTitle = styled(m.h2)`
   margin: 0;
   color: #211f1d;
   font-weight: 700;
@@ -26,7 +27,7 @@ export const FeaturedTitle = styled.h2`
   line-height: 1.15;
 `;
 
-export const RestaurantsGrid = styled.div`
+export const RestaurantsGrid = styled(m.div)`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
@@ -76,4 +77,8 @@ export const MetaSeparator = styled.span`
 
 export const RestaurantFooter = styled(CardFooter)`
   padding-top: 2px;
+`;
+
+export const RestaurantCardMotion = styled(m.div)`
+  display: flex;
 `;

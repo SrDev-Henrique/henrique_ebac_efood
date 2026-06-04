@@ -1,5 +1,5 @@
+import * as m from "motion/react-m";
 import styled from "styled-components";
-import { Container } from "@/components/Container";
 
 export const FooterContainer = styled.footer`
   width: 100%;
@@ -8,12 +8,15 @@ export const FooterContainer = styled.footer`
   padding: 56px 1rem 24px;
 `;
 
-export const FooterContent = styled(Container)`
+export const FooterContent = styled(m.div)`
   display: grid;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
   gap: 48px;
 `;
 
-export const FooterMain = styled.div`
+export const FooterMain = styled(m.div)`
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -28,7 +31,7 @@ export const FooterMain = styled.div`
   }
 `;
 
-export const FooterBrand = styled.div`
+export const FooterBrand = styled(m.div)`
   display: grid;
   align-content: start;
   max-width: 360px;
@@ -51,7 +54,7 @@ export const FooterDescription = styled.p`
   line-height: 1.6;
 `;
 
-export const FooterNavigationWrapper = styled.div`
+export const FooterNavigationWrapper = styled(m.div)`
   display: flex;
   gap: 140px;
 
@@ -103,7 +106,7 @@ export const FooterLinks = styled.div`
   }
 `;
 
-export const FooterBottom = styled.div`
+export const FooterBottom = styled(m.div)`
   display: flex;
   flex-wrap: wrap;
   align-items: center;

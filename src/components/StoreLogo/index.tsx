@@ -1,7 +1,8 @@
 "use client";
 
 import type { AnchorHTMLAttributes } from "react";
-import { StoreLogoContainer, StoreLogoImage } from "./styles";
+import { springInteraction } from "@/styles/motion";
+import { StoreLogoContainer, StoreLogoImage, StoreLogoMotion } from "./styles";
 
 export type StoreLogoProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   name?: string;
@@ -9,18 +10,24 @@ export type StoreLogoProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 export function StoreLogo({ name = "efood", ...props }: StoreLogoProps) {
   return (
-    <StoreLogoContainer
-      aria-label="Página inicial do efood"
-      href="/"
-      {...props}
+    <StoreLogoMotion
+      transition={springInteraction}
+      whileHover={{ scale: 1.035 }}
+      whileTap={{ scale: 0.99 }}
     >
-      <StoreLogoImage
-        priority
-        alt={`Logo ${name}`}
-        height={72}
-        src="/images/logo.webp"
-        width={72}
-      />
-    </StoreLogoContainer>
+      <StoreLogoContainer
+        aria-label="Página inicial do efood"
+        href="/"
+        {...props}
+      >
+        <StoreLogoImage
+          priority
+          alt={`Logo ${name}`}
+          height={72}
+          src="/images/logo.webp"
+          width={72}
+        />
+      </StoreLogoContainer>
+    </StoreLogoMotion>
   );
 }

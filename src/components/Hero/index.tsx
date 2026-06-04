@@ -5,8 +5,10 @@ import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { Card, CardContentHeader, CardHeader } from "@/components/Card";
 import { Stats } from "@/components/Stats";
+import { fadeUp, slideFromRight, staggerContainer } from "@/styles/motion";
 import {
   HeroActions,
+  HeroAnimatedItem,
   HeroCardContent,
   HeroCardDescription,
   HeroCardWrapper,
@@ -23,31 +25,45 @@ export function Hero() {
   return (
     <HeroSection>
       <HeroContainer>
-        <HeroContent>
-          <HeroText>
-            <Badge>Curadoria gastronômica premium</Badge>
-            <HeroTitle>Peça experiências, não só comida.</HeroTitle>
-            <HeroDescription>
-              Uma vitrine moderna para descobrir restaurantes especiais, pratos
-              autorais e entregas com acabamento impecável.
-            </HeroDescription>
+        <HeroContent
+          animate="visible"
+          initial="hidden"
+          variants={staggerContainer}
+        >
+          <HeroText variants={staggerContainer}>
+            <HeroAnimatedItem variants={fadeUp}>
+              <Badge>Curadoria gastronômica premium</Badge>
+            </HeroAnimatedItem>
+            <HeroAnimatedItem variants={fadeUp}>
+              <HeroTitle>Peça experiências, não só comida.</HeroTitle>
+            </HeroAnimatedItem>
+            <HeroAnimatedItem variants={fadeUp}>
+              <HeroDescription>
+                Uma vitrine moderna para descobrir restaurantes especiais,
+                pratos autorais e entregas com acabamento impecável.
+              </HeroDescription>
+            </HeroAnimatedItem>
           </HeroText>
 
-          <HeroActions>
+          <HeroActions variants={fadeUp}>
             <Button>Explorar agora</Button>
             <Link href="#restaurants">
               <Button variant="neutral">Ver restaurantes</Button>
             </Link>
           </HeroActions>
 
-          <HeroStats>
+          <HeroStats variants={fadeUp}>
             <Stats value="4,9" label="Nota média" />
             <Stats value="30 min" label="Entrega média" />
             <Stats value="120+" label="Curadorias" />
           </HeroStats>
         </HeroContent>
 
-        <HeroCardWrapper>
+        <HeroCardWrapper
+          animate="visible"
+          initial="hidden"
+          variants={slideFromRight}
+        >
           <Card gap={20}>
             <CardHeader
               aspectRatio="square"

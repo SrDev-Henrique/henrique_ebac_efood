@@ -2,6 +2,7 @@ import "@fontsource-variable/inter";
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { MotionProvider } from "@/lib/motion-provider";
 import { StyledComponentsRegistry } from "@/lib/styled-components-registry";
 import { GlobalStyle } from "@/styles/global";
 
@@ -20,9 +21,11 @@ export default function RootLayout({
       <body>
         <StyledComponentsRegistry>
           <GlobalStyle />
-          <Header />
-          {children}
-          <Footer />
+          <MotionProvider>
+            <Header />
+            {children}
+            <Footer />
+          </MotionProvider>
         </StyledComponentsRegistry>
       </body>
     </html>

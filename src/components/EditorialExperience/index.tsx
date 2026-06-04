@@ -1,5 +1,6 @@
 "use client";
 
+import { slideFromLeft, slideFromRight, viewportOnce } from "@/styles/motion";
 import {
   EditorialContainer,
   EditorialContent,
@@ -20,7 +21,12 @@ export function EditorialExperience() {
   return (
     <EditorialSection>
       <EditorialContainer>
-        <EditorialContent>
+        <EditorialContent
+          initial="hidden"
+          variants={slideFromLeft}
+          viewport={viewportOnce}
+          whileInView="visible"
+        >
           <EditorialEyebrow>Experiência sem atrito</EditorialEyebrow>
           <EditorialTitle>
             Do pedido ao recebimento com acabamento de concierge.
@@ -31,7 +37,13 @@ export function EditorialExperience() {
           </EditorialDescription>
         </EditorialContent>
 
-        <Phone aria-label="Prévia da experiência do aplicativo">
+        <Phone
+          aria-label="Prévia da experiência do aplicativo"
+          initial="hidden"
+          variants={slideFromRight}
+          viewport={viewportOnce}
+          whileInView="visible"
+        >
           <PhoneSpeaker aria-hidden="true" />
           <PhoneGreeting>Boa noite, Henrique</PhoneGreeting>
           <PhoneCard>

@@ -1,3 +1,4 @@
+import * as m from "motion/react-m";
 import styled from "styled-components";
 import { Container } from "@/components/Container";
 
@@ -23,7 +24,7 @@ export const EditorialContainer = styled(Container)`
   }
 `;
 
-export const EditorialContent = styled.div`
+export const EditorialContent = styled(m.div)`
   display: grid;
   max-width: 460px;
   gap: 20px;
@@ -57,7 +58,7 @@ export const EditorialDescription = styled.p`
   line-height: 1.5;
 `;
 
-export const Phone = styled.div`
+export const Phone = styled(m.div)`
   position: relative;
   display: grid;
   width: 160px;

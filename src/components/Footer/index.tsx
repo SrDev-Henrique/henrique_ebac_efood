@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { StoreLogo } from "@/components/StoreLogo";
+import { fadeUp, staggerContainer, viewportOnce } from "@/styles/motion";
 import {
   FooterBottom,
   FooterBrand,
@@ -16,11 +20,18 @@ import {
 } from "./styles";
 
 export function Footer() {
+  const isHome = usePathname() === "/";
+
   return (
     <FooterContainer>
-      <FooterContent>
-        <FooterMain>
-          <FooterBrand>
+      <FooterContent
+        initial={isHome ? "hidden" : false}
+        variants={staggerContainer}
+        viewport={viewportOnce}
+        whileInView={isHome ? "visible" : undefined}
+      >
+        <FooterMain variants={staggerContainer}>
+          <FooterBrand variants={fadeUp}>
             <StoreLogo />
             <FooterDescription>
               Curadoria gastronômica para transformar cada pedido em uma
@@ -28,7 +39,7 @@ export function Footer() {
             </FooterDescription>
           </FooterBrand>
 
-          <FooterNavigationWrapper>
+          <FooterNavigationWrapper variants={fadeUp}>
             <FooterNavigation aria-label="Navegação da loja">
               <FooterNavigationTitle>Explore</FooterNavigationTitle>
               <FooterLinks>
@@ -49,7 +60,7 @@ export function Footer() {
           </FooterNavigationWrapper>
         </FooterMain>
 
-        <FooterBottom>
+        <FooterBottom variants={fadeUp}>
           <FooterCopyright>
             © 2026 efood. Experiências gastronômicas com curadoria.
           </FooterCopyright>

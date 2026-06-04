@@ -1,7 +1,8 @@
+import * as m from "motion/react-m";
 import styled from "styled-components";
 import { Container } from "@/components/Container";
 
-export const HeaderContainer = styled.header`
+export const HeaderContainer = styled(m.header)`
   width: 100%;
   background: #fff9ef;
   position: fixed;
