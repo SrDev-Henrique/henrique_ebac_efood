@@ -1,6 +1,6 @@
 import styled, { css } from "styled-components";
 
-export type BadgeVariant = "primary" | "neutral";
+export type BadgeVariant = "highlight" | "neutral" | "primary";
 
 type StyledBadgeProps = {
   $variant: BadgeVariant;
@@ -18,6 +18,10 @@ const variants = {
   neutral: css`
     background: #17493f;
     color: #ffffff;
+  `,
+  highlight: css`
+    background: #fff4d5;
+    color: #8b6412;
   `,
 } satisfies Record<BadgeVariant, ReturnType<typeof css>>;
 

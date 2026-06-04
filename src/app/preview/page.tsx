@@ -213,6 +213,7 @@ export default function Preview() {
           <ExampleGroup>
             <Badge>Mais vendido</Badge>
             <Badge variant="neutral">Entrega grátis</Badge>
+            <Badge variant="highlight">4,9</Badge>
           </ExampleGroup>
         </ComponentExample>
 
