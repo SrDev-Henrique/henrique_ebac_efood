@@ -1,5 +1,6 @@
 import "@fontsource-variable/inter";
 import type { Metadata } from "next";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { StyledComponentsRegistry } from "@/lib/styled-components-registry";
 import { GlobalStyle } from "@/styles/global";
@@ -21,6 +22,7 @@ export default function RootLayout({
           <GlobalStyle />
           <Header />
           {children}
+          <Footer />
         </StyledComponentsRegistry>
       </body>
     </html>

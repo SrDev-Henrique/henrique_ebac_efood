@@ -4,14 +4,17 @@ import { Container } from "@/components/Container";
 
 export const HeroSection = styled.section`
   width: 100%;
-  padding: 50px 1rem;
+  padding-top: calc(50px + 93px);
+  padding-bottom: 50px;
+  padding-inline: 1rem;
   background: linear-gradient(135deg, #fff9ef 0%, #f7ead9 100%);
 `;
 
 export const HeroContainer = styled(Container)`
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: start;
+  justify-content: space-between;
   gap: clamp(48px, 8vw, 112px);
 
   @media (max-width: 900px) {

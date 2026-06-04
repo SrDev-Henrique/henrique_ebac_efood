@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { Card, CardContentHeader, CardHeader } from "@/components/Card";
@@ -34,7 +35,9 @@ export function Hero() {
 
           <HeroActions>
             <Button>Explorar agora</Button>
-            <Button variant="neutral">Ver restaurantes</Button>
+            <Link href="#restaurants">
+              <Button variant="neutral">Ver restaurantes</Button>
+            </Link>
           </HeroActions>
 
           <HeroStats>

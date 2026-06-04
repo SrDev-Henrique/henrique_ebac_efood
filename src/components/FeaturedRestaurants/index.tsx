@@ -37,7 +37,7 @@ const restaurants = [
 
 export function FeaturedRestaurants() {
   return (
-    <FeaturedSection>
+    <FeaturedSection id="restaurants">
       <FeaturedContainer>
         <FeaturedTitle>Restaurantes em destaque</FeaturedTitle>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { HTMLAttributes } from "react";
 import { StoreLogoCircle, StoreLogoContainer, StoreLogoName } from "./styles";
 
@@ -9,9 +10,11 @@ export type StoreLogoProps = HTMLAttributes<HTMLDivElement> & {
 
 export function StoreLogo({ name = "efood", ...props }: StoreLogoProps) {
   return (
-    <StoreLogoContainer {...props}>
-      <StoreLogoCircle aria-hidden="true" />
-      <StoreLogoName>{name}</StoreLogoName>
-    </StoreLogoContainer>
+    <Link href="/">
+      <StoreLogoContainer {...props}>
+        <StoreLogoCircle aria-hidden="true" />
+        <StoreLogoName>{name}</StoreLogoName>
+      </StoreLogoContainer>
+    </Link>
   );
 }

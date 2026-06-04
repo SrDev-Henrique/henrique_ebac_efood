@@ -12,6 +12,7 @@ export const GlobalStyle = createGlobalStyle`
 
   html {
     background: #fff8f2;
+    scroll-behavior: smooth;
   }
 
   body {

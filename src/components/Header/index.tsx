@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { HTMLAttributes, MouseEventHandler } from "react";
 import { Button } from "@/components/Button";
 import { StoreLogo } from "@/components/StoreLogo";
@@ -14,9 +13,7 @@ export function Header({ onLoginClick, ...props }: HeaderProps) {
   return (
     <HeaderContainer {...props}>
       <HeaderContent>
-        <Link href="/">
-          <StoreLogo />
-        </Link>
+        <StoreLogo />
         <Button variant="secondary" onClick={onLoginClick}>
           Entrar
         </Button>
