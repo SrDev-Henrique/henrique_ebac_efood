@@ -48,6 +48,7 @@ export type CardHeaderProps = HTMLAttributes<HTMLDivElement> & {
   fallbackVariant?: CardFallbackVariant;
   imageAlt?: string;
   imageSrc?: string;
+  priority?: boolean;
 };
 
 export function CardHeader({
@@ -56,6 +57,7 @@ export function CardHeader({
   fallbackVariant = "green",
   imageAlt = "",
   imageSrc,
+  priority = false,
   ...props
 }: CardHeaderProps) {
   return (
@@ -66,6 +68,7 @@ export function CardHeader({
           alt={imageAlt}
           sizes="(max-width: 768px) 100vw, 400px"
           src={imageSrc}
+          priority={priority}
         />
       ) : (
         <CardFallback $variant={fallbackVariant}>

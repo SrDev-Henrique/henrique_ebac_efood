@@ -53,6 +53,7 @@ export function Hero() {
               aspectRatio="square"
               imageAlt="Chef apresentando dois pratos autorais"
               imageSrc="/images/hero-card.webp"
+              priority={true}
             />
             <HeroCardContent>
               <CardContentHeader>Menu degustação em casa</CardContentHeader>
