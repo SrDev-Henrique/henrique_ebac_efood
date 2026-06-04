@@ -9,25 +9,40 @@ export const HeroSection = styled.section`
 `;
 
 export const HeroContainer = styled(Container)`
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  display: flex;
+  flex-direction: row;
   align-items: center;
   gap: clamp(48px, 8vw, 112px);
 
   @media (max-width: 900px) {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
   }
 `;
 
 export const HeroContent = styled.div`
-  display: grid;
+  display: flex;
+  flex-direction: column;
   max-width: 560px;
   gap: 28px;
+
+  @media (max-width: 900px) {
+    align-items: center;
+    justify-content: center;
+  }
 `;
 
 export const HeroText = styled.div`
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 20px;
+
+  @media (max-width: 900px) {
+    align-items: center;
+    justify-content: center;
+  }
 `;
 
 export const HeroTitle = styled.h1`
